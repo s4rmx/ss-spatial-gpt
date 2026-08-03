@@ -1,0 +1,90 @@
+# Secrets / local env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+**/secrets/
+
+# Runtime data (videos + pipeline artifacts) — keep folder placeholders
+data/incoming/**
+data/runs/**
+!data/incoming/.gitkeep
+!data/runs/.gitkeep
+!data/incoming/_example/
+!data/incoming/_example/**
+
+# Videos / large media
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.avi
+*.mkv
+*.webm
+
+# Point clouds / meshes / large binary exports
+*.ply
+*.pcd
+*.las
+*.laz
+*.obj
+*.glb
+*.fbx
+
+# Model weights / caches
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+docker/wheels/
+*.whl
+.cache/
+**/torch_hub/
+**/.torch/
+**/huggingface/
+**/.huggingface/
+
+# Stella / SLAM local builds & datasets
+vslam/build/
+vslam/dataset/site_runs/
+**/slam.log
+**/track_times.txt
+**/.frame_cache/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+*.swp
+*~
+Thumbs.db
+
+# Logs
+*.log
+logs/
+**/process.log
+**/process.jsonl

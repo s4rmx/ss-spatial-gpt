@@ -1,0 +1,1 @@
+CloudCompare tip:\n1. Load /home/kodifly/Desktop/vpa-maaksons/vpa-pipeline/data/runs/maaksons-003/stella/scan1_final/aligned/run2_pointcloud.ply (scan2 structure)\n2. Load run2_cameras_spheres.ply (this folder)\n3. Load <method>/run1_cameras_aligned_spheres.ply\nBetter overlap of red (scan1) vs blue (scan2) cameras => better alignment.\n

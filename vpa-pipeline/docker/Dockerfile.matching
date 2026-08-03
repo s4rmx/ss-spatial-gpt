@@ -1,0 +1,20 @@
+# Zone B matching (DINOv2 + OpenCV + open3d)
+FROM pytorch/pytorch:2.3.1-cuda12.1-cudnn8-runtime
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgl1 libglib2.0-0 libsm6 libxext6 libxrender1 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /opt
+
+COPY packages/matching /opt/matching
+RUN pip install -e /opt/matching \
+    && pip install open3d msgpack
+
+WORKDIR /data
+ENTRYPOINT ["python", "-m", "matching.run_matching"]
+CMD ["--help"]

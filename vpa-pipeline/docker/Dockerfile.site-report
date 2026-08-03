@@ -1,0 +1,44 @@
+# Zone C: vpa-ai site-report + agent chat with SAM2 baked in.
+# USE_SAM2 at runtime toggles whether masks are computed (default on)
+# or only Gemini bboxes are used.
+#
+# Offline-friendly base deps (when Docker DNS to PyPI is broken):
+#   ./scripts/fetch_wheels.sh
+#   docker build --network=host -f docker/Dockerfile.site-report -t vpa-pipeline-site-report:latest .
+#
+# Note: SAM2/torch still need network at build time (not in fetch_wheels).
+FROM python:3.11-slim-bookworm
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    VPA_MATCHING_UTILS=/opt/matching \
+    PYTHONPATH=/opt/matching:/opt/vpa_ai:/opt/common \
+    USE_SAM2=true
+
+WORKDIR /opt
+
+COPY packages/matching/pipeline_utils_site.py packages/matching/slam_log.py /opt/matching/
+COPY packages/vpa_ai /opt/vpa_ai
+COPY packages/common /opt/common
+# Pre-downloaded wheels (from scripts/fetch_wheels.sh) — may be empty on online builds
+COPY docker/wheels /wheels
+
+# Base package (offline wheels when present), then always bake SAM2 extras.
+RUN if [ "$(ls -A /wheels 2>/dev/null | wc -l)" -gt 0 ]; then \
+      pip install --no-index --find-links=/wheels setuptools wheel packaging \
+      && pip install --no-index --find-links=/wheels --no-build-isolation -e /opt/common \
+      && pip install --no-index --find-links=/wheels --no-build-isolation -e /opt/vpa_ai \
+      && pip install --no-index --find-links=/wheels opencv-python-headless; \
+    else \
+      pip install --upgrade pip setuptools wheel \
+      && pip install --retries 15 --timeout 120 --no-build-isolation -e /opt/common \
+      && pip install --retries 15 --timeout 120 --no-build-isolation -e /opt/vpa_ai \
+      && pip install --retries 15 --timeout 120 opencv-python-headless; \
+    fi \
+    && pip install --retries 15 --timeout 120 -e "/opt/vpa_ai[sam2]" \
+    && rm -rf /wheels
+
+WORKDIR /data
+ENTRYPOINT ["vpa-ai"]
+CMD ["--help"]

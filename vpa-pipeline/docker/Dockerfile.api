@@ -1,0 +1,4 @@
+# Same image as site-report; default to chat for interactive use
+FROM vpa-pipeline-site-report:latest
+ENTRYPOINT ["vpa-ai"]
+CMD ["chat"]

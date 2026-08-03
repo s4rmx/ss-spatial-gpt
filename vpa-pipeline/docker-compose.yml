@@ -1,0 +1,133 @@
+# Local E2E stack — everything under vpa-pipeline/
+#
+# Images to build (once):
+#   1) Stella GPU:     docker compose --profile build build stella
+#   1b) Stella tools:  docker compose --profile build build stella-tools
+#                      # open3d export/align — required by Zone A Python steps
+#   2) Matching GPU:   docker compose build matching
+#   3) Site-report:    docker build --network=host -f docker/Dockerfile.site-report -t vpa-pipeline-site-report:latest .
+#                      (SAM2 always baked; USE_SAM2 in .env is runtime only, default true)
+#
+# Full pipeline:
+#   ./scripts/run_e2e.sh <run_id>
+# Chat:
+#   ./scripts/chat.sh <run_id>
+
+name: vpa-pipeline
+
+services:
+  # Zone A — build context only; run via workers/stella/run_stella.sh (needs host docker + GPU)
+  stella:
+    build:
+      context: ./vslam
+      dockerfile: Dockerfile.iridescence
+      args:
+        NUM_THREADS: ${NUM_THREADS:-8}
+      network: host
+    image: stella_vslam-iridescence:latest
+    profiles: ["build"]
+
+  # Zone A Python (open3d / msgpack / scipy) — used by kodifly_python in vslam scripts
+  stella-tools:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.stella-tools
+      network: host
+    image: vpa-pipeline-stella-tools:latest
+    profiles: ["build"]
+
+  matching:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.matching
+      network: host
+    image: vpa-pipeline-matching:latest
+    volumes:
+      - ./data:/data
+      - ./packages/matching:/opt/matching
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - VPA_DATA_ROOT=/data
+      - CONF_PAIR_MIN=${CONF_PAIR_MIN:-0.35}
+      - IMAGE_MAX_SIDE=${IMAGE_MAX_SIDE:-1024}
+      - VPR_BATCH_SIZE=${VPR_BATCH_SIZE:-2}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    working_dir: /data
+    entrypoint: ["python", "-m", "matching.run_matching"]
+
+  site-report:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.site-report
+      network: host
+    image: vpa-pipeline-site-report:latest
+    # Host DNS — Docker bridge often fails Gemini (`Temporary failure in name resolution`)
+    network_mode: host
+    volumes:
+      - ./data:/data
+      - ./.env:/data/.env:ro
+      # Keep Stella path remapping in sync with packages/matching (avoid stale bake)
+      - ./packages/matching/pipeline_utils_site.py:/opt/matching/pipeline_utils_site.py:ro
+      - ./packages/matching/slam_log.py:/opt/matching/slam_log.py:ro
+      # Live Zone C code (DNS IPv4 workaround, etc.) without full image rebuild
+      - ./packages/vpa_ai:/opt/vpa_ai
+      - ./packages/common:/opt/common
+      # Reuse host Hugging Face cache (SAM2 weights) — avoids flaky HF DNS in Docker
+      - ${HOME}/.cache/huggingface:/root/.cache/huggingface
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - VPA_DATA_ROOT=/data
+      - VPA_MATCHING_UTILS=/opt/matching
+      - VPA_ENV_FILE=/data/.env
+      - HF_HOME=/root/.cache/huggingface
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3-flash-preview}
+      - AGENT_MODEL=${AGENT_MODEL:-gemini-3-flash-preview}
+      - USE_SAM2=${USE_SAM2:-true}
+      - HF_TOKEN=${HF_TOKEN:-}
+      - TARGET_SITE_PAIRS=${TARGET_SITE_PAIRS:-6}
+      - CONF_PAIR_MIN=${CONF_PAIR_MIN:-0.35}
+    working_dir: /data
+    entrypoint: ["vpa-ai"]
+
+  api:
+    image: vpa-pipeline-site-report:latest
+    network_mode: host
+    volumes:
+      - ./data:/data
+      - ./.env:/data/.env:ro
+      - ./packages/matching/pipeline_utils_site.py:/opt/matching/pipeline_utils_site.py:ro
+      - ./packages/matching/slam_log.py:/opt/matching/slam_log.py:ro
+      - ./packages/vpa_ai:/opt/vpa_ai
+      - ./packages/common:/opt/common
+      - ${HOME}/.cache/huggingface:/root/.cache/huggingface
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - VPA_DATA_ROOT=/data
+      - VPA_MATCHING_UTILS=/opt/matching
+      - VPA_ENV_FILE=/data/.env
+      - HF_HOME=/root/.cache/huggingface
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3-flash-preview}
+      - AGENT_MODEL=${AGENT_MODEL:-gemini-3-flash-preview}
+      - USE_SAM2=${USE_SAM2:-true}
+      - HF_TOKEN=${HF_TOKEN:-}
+      - TARGET_SITE_PAIRS=${TARGET_SITE_PAIRS:-6}
+      - CONF_PAIR_MIN=${CONF_PAIR_MIN:-0.35}
+    working_dir: /data
+    stdin_open: true
+    tty: true
+    entrypoint: ["vpa-ai"]
+    command: ["chat"]

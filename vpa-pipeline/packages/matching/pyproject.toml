@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vpa-matching"
+version = "0.1.0"
+description = "DINOv2 no-DTW matching for Maaksons VPA (Zone B)"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "opencv-python>=4.8",
+    "pillow>=10.0",
+    "matplotlib>=3.7",
+    "scikit-image>=0.22",
+    "tqdm>=4.66",
+    "scipy>=1.11",
+    "torch>=2.1",
+    "torchvision>=0.16",
+    "open3d>=0.17",
+]
+
+[project.scripts]
+vpa-match = "matching.run_matching:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["matching*"]
+
+[tool.setuptools]
+py-modules = ["pipeline_utils_site", "slam_log"]

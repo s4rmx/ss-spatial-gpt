@@ -1,0 +1,62 @@
+# Denser equirectangular config for 3840x1920 Insta360 / office scans
+
+Camera:
+  name: "equirectangular 3840x1920 dense"
+  setup: "monocular"
+  model: "equirectangular"
+
+  fps: 30.0
+  cols: 3840
+  rows: 1920
+
+  color_order: "RGB"
+
+Preprocessing:
+  min_size: 300
+  mask_rectangles:
+    - [0.0, 1.0, 0.0, 0.1]
+    - [0.0, 1.0, 0.84, 1.0]
+    - [0.0, 0.2, 0.7, 1.0]
+    - [0.8, 1.0, 0.7, 1.0]
+
+Feature:
+  name: "dense ORB feature extraction"
+  scale_factor: 1.2
+  num_levels: 8
+  ini_fast_threshold: 15
+  min_fast_threshold: 5
+
+Mapping:
+  backend: "g2o"
+  baseline_dist_thr_ratio: 0.01
+  redundant_obs_ratio_thr: 0.98
+  num_covisibilities_for_landmark_generation: 15
+  num_covisibilities_for_landmark_fusion: 15
+  residual_deg_thr: 0.4
+
+Tracking:
+  backend: "g2o"
+  margin_local_map_projection: 10.0
+  margin_last_frame_projection: 25.0
+
+KeyframeInserter:
+  max_interval: 0.5
+  min_interval: 0.05
+  enough_lms_thr: 50
+
+LoopDetector:
+  backend: "g2o"
+  enabled: true
+  reject_by_graph_distance: true
+  min_distance_on_graph: 30
+
+GraphOptimizer:
+  min_num_shared_lms: 150
+
+GlobalOptimizer:
+  thr_neighbor_keyframes: 100
+
+System:
+  map_format: "msgpack"
+  num_grid_cols: 96
+  num_grid_rows: 48

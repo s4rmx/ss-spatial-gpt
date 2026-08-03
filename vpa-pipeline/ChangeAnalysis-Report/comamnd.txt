@@ -1,0 +1,13 @@
+# Seeded: maaksons-latest-ground-29-31
+# scan1 = 29th-ground.mp4
+# scan2 = 31July-ground.mp4
+
+# --- Full E2E pipeline ---
+cd /home/kodifly/Desktop/vpa-maaksons/vpa-pipeline
+./scripts/run_e2e.sh maaksons-latest-ground-29-31
+
+# After E2E + verify report_metadata.json:
+cd /home/kodifly/Desktop/vpa-maaksons/ChangeAnalysis-Report
+python3 generate_client_pdf.py \
+  --ai-dir /home/kodifly/Desktop/vpa-maaksons/vpa-pipeline/data/runs/maaksons-latest-ground-29-31/ai \
+  --metadata /home/kodifly/Desktop/vpa-maaksons/ChangeAnalysis-Report/report_metadata.json

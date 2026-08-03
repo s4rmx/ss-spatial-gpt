@@ -1,0 +1,28 @@
+{
+  "cover_title": "MAAKSONS CELESTIA TOWER",
+  "report_title": "SITE VISUAL PROGRESS REPORT",
+  "report_subtitle": "AUTOMATED SCAN-TO-SCAN COMPARISON",
+  "comparison_line": "29th July (Ground Floor)  vs.  31st July (Ground Floor)",
+
+  "project_name": "Maaksons Celestia Tower",
+  "site_location": "Lahore, Pakistan",
+  "project_code": "",
+  "client": "",
+  "contractor": "Maaksons Engineering Corporation (MEC)",
+  "report_author": "Kodifly / Spatialsense",
+  "report_type": "Change Analysis",
+
+  "earlier_walk_label": "29th July (Ground Floor)",
+  "later_walk_label": "31st July (Ground Floor)",
+  "earlier_walk_date": "2026-07-29",
+  "later_walk_date": "2026-07-31",
+
+  "purpose": "This document presents a visual progress comparison for Maaksons Celestia Tower (Lahore), ground floor. Two 360° site walks — captured on 29 July and 31 July — are compared at matching observation points along the walk. For each station, the report shows side-by-side photographs from the earlier and later visits, describes construction progress, notes materials and equipment in view, and flags site issues relevant to construction management and supervision.",
+
+  "logos": {
+    "netherlands": false,
+    "maaksons": true,
+    "kodifly": true,
+    "spatialsense": true
+  }
+}
