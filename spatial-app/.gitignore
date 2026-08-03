@@ -1,0 +1,37 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Runtime outputs
+outputs/
+
+# ML model caches
+model_cache/
+*.pt
+!pipeline/edm/model.pt
+
+# SigLIP embedding caches (inside run outputs)
+siglip_cache/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# OS
+.DS_Store
+*.DS_Store
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Site Visual Progress Report</title>
+<style>
+  @page { size: letter; margin: 0; }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #7d7d7d;
+    font-family: "Times New Roman", Times, "Liberation Serif", serif;
+    color: #000;
+  }
+
+  .page {
+    width: 8.5in;
+    min-height: 11in;
+    margin: 28px auto;
+    background: #ffffff;
+    box-shadow: 0 0 12px rgba(0,0,0,0.35);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .page-header {
+    padding: 0.45in 1in 0 1in;
+  }
+
+  .header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo-nl { height: 0.5in; width: auto; }
+  .logo-maaksons { height: 0.62in; width: auto; }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.18in;
+  }
+  .logo-kodifly { height: 0.38in; width: auto; }
+  .spatialsense-chip {
+    display: flex;
+    align-items: center;
+    background: #0b1533;
+    padding: 0.06in 0.12in;
+    border-radius: 3px;
+  }
+  .logo-spatialsense { height: 0.22in; width: auto; display: block; }
+
+  .header-rule {
+    margin: 0.14in 1.15in 0 1.6in;
+    border-top: 2px dashed #000;
+  }
+
+  .page-content {
+    flex: 1 0 auto;
+    padding: 0.22in 1in 0.15in 1in;
+  }
+
+  .page-footer {
+    padding: 0 1in 0.4in 1in;
+    margin-top: auto;
+  }
+
+  .footer-rule {
+    border-top: 1px solid #bbbbbb;
+    margin-bottom: 6px;
+  }
+
+  .footer-text {
+    text-align: right;
+    font-size: 11pt;
+    color: #000;
+  }
+
+  .footer-text .tracked {
+    color: #8c8c8c;
+    letter-spacing: 2px;
+  }
+
+  h1, h2, h3, h4 { font-family: "Times New Roman", Times, serif; margin: 0; }
+
+  /* ---------- Cover page ---------- */
+  .cover-embassy-line {
+    text-align: center;
+    font-size: 13pt;
+    margin: 0.2in 0 0.25in 0;
+  }
+  .cover-title-block { text-align: center; margin-top: 0.15in; }
+  .cover-title-block .title-main {
+    font-size: 14pt;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  .cover-title-block .title-sub {
+    font-size: 13pt;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  .cover-title-block .title-code {
+    font-size: 12pt;
+    margin-bottom: 10px;
+  }
+
+  .cover-info { margin-top: 0.35in; font-size: 12pt; }
+  .cover-info .info-row { margin-bottom: 12px; }
+  .cover-info .info-label { font-weight: bold; }
+  .cover-info .info-value { }
+
+  .cover-geninfo {
+    margin-top: 0.3in;
+    border-collapse: collapse;
+    width: 100%;
+  }
+  .cover-geninfo td {
+    padding: 3px 0;
+    font-size: 11.5pt;
+    vertical-align: top;
+  }
+  .cover-geninfo td.g-label { font-weight: bold; width: 2.1in; }
+
+  /* ---------- Section heading style (matches template bold caps) --- */
+  .section-heading {
+    font-size: 13pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 0.18in;
+  }
+
+  .body-text { font-size: 12pt; line-height: 1.5; margin: 0 0 0.16in 0; text-align: left; }
+
+  .bullet-list {
+    list-style: none;
+    margin: 0 0 0.16in 0;
+    padding: 0;
+    font-size: 12pt;
+    line-height: 1.55;
+  }
+  .bullet-list li { margin-bottom: 6px; padding-left: 1.1em; text-indent: -1.1em; }
+  .bullet-list li::before { content: "\2022  "; }
+
+  .stations-list li { margin-bottom: 4px; }
+
+  /* ---------- TOC ---------- */
+  .toc-heading { font-size: 13pt; font-weight: bold; margin-bottom: 0.22in; }
+  .toc-row {
+    display: flex;
+    align-items: baseline;
+    font-size: 12pt;
+    margin-bottom: 9px;
+  }
+  .toc-title { white-space: nowrap; }
+  .toc-dots {
+    flex: 1;
+    border-bottom: 1px dotted #333;
+    margin: 0 4px 3px 4px;
+  }
+  .toc-num { white-space: nowrap; }
+
+  /* ---------- Pair pages ---------- */
+  .pair-title-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .pair-title { font-size: 13pt; font-weight: bold; }
+  .severity { font-size: 12pt; font-weight: bold; }
+  .severity.sev-1 { color: #6b6b6b; }
+  .severity.sev-2 { color: #1a56c4; }
+  .severity.sev-3 { color: #b3261e; }
+
+  .thin-rule { border-top: 1px solid #cfcfcf; margin: 4px 0 0.14in 0; }
+
+  .kv-table { border-collapse: collapse; margin-bottom: 0.2in; font-size: 11pt; }
+  .kv-table td { padding: 2px 0; vertical-align: top; }
+  .kv-table td.kv-label { font-weight: bold; width: 1.55in; padding-right: 10px; }
+  .kv-table td.kv-value { color: #1a1a1a; }
+
+  .scan-caption-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.2in;
+    margin-bottom: 4px;
+  }
+  .scan-caption {
+    flex: 1;
+    font-size: 11pt;
+    font-style: italic;
+    font-weight: bold;
+  }
+  .scan-image-row {
+    display: flex;
+    gap: 0.2in;
+    margin-bottom: 0.2in;
+  }
+  .scan-image {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid #d8d8d8;
+  }
+
+  .sub-heading {
+    font-size: 12pt;
+    font-weight: bold;
+    font-style: italic;
+    margin: 0.12in 0 0.06in 0;
+  }
+
+  .tag { font-weight: bold; }
+  .region-label { font-weight: bold; }
+
+  @media print {
+    body { background: #fff; }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      page-break-after: always;
+    }
+    .page:last-child { page-break-after: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================ PAGE 1 : COVER ============================ -->
+<section class="page" id="cover">
+  <div class="page-header">
+    <div class="header-row">
+      <img class="logo-nl" src="assets/logo-netherlands.png" alt="Kingdom of the Netherlands">
+      <div class="header-right">
+        <img class="logo-maaksons" src="assets/logo-maaksons.jpeg" alt="Maaksons Engineering Corporation">
+        <img class="logo-kodifly" src="assets/logo-kodifly.png" alt="Kodifly">
+        <div class="spatialsense-chip"><img class="logo-spatialsense" src="assets/logo-spatialsense.png" alt="Spatialsense"></div>
+      </div>
+    </div>
+    <div class="header-rule"></div>
+  </div>
+  <div class="page-content">
+    <div class="cover-embassy-line">MAAKSONS CONSTRUCTION SITE</div>
+
+    <div class="cover-title-block">
+      <div class="title-main">SITE VISUAL PROGRESS REPORT</div>
+      <div class="title-sub">AUTOMATED SCAN-TO-SCAN COMPARISON</div>
+      <div class="title-code">EARLIER WALK (SCAN 1) &nbsp;vs.&nbsp; LATER WALK (SCAN 2)</div>
+    </div>
+
+    <table class="cover-geninfo">
+      <tr><td class="g-label">PROJECT:</td><td>Maaksons construction site</td></tr>
+      <tr><td class="g-label">SITE LOCATION:</td><td>Site walk capture</td></tr>
+      <tr><td class="g-label">REPORT AUTHOR:</td><td>VPA automated report</td></tr>
+      <tr><td class="g-label">EARLIER WALK:</td><td>Earlier walk (scan1)</td></tr>
+      <tr><td class="g-label">LATER WALK:</td><td>Later walk (scan2)</td></tr>
+      <tr><td class="g-label">FRAME SKIP:</td><td>15</td></tr>
+      <tr><td class="g-label">PAIRS SAMPLED:</td><td>12</td></tr>
+      <tr><td class="g-label">CONFIDENT PAIRS:</td><td>402</td></tr>
+      <tr><td class="g-label">MEAN VPR COSIM:</td><td>0.948</td></tr>
+      <tr><td class="g-label">MATCHING MODE:</td><td>nodtw</td></tr>
+      <tr><td class="g-label">REFERENCE FRAME:</td><td>run2 (scan2)</td></tr>
+      <tr><td class="g-label">MASK OPACITY:</td><td>75% (baked into evidence images)</td></tr>
+    </table>
+
+    <div class="cover-info">
+      <div class="info-row"><span class="info-label">CLIENT:</span><br><span class="info-value">MOFA NETHERLANDS</span></div>
+      <div class="info-row"><span class="info-label">CONTRACTOR:</span><br><span class="info-value">MAAKSONS ENGINEERING CORPORATION (MEC)</span></div>
+      <div class="info-row"><span class="info-label">PROJECT:</span><br><span class="info-value">TEMPORARY EMBASSY BUILDING ISLAMABAD (PROJECT CP-1425829)</span></div>
+    </div>
+  </div>
+  <div class="page-footer">
+    <div class="footer-rule"></div>
+    <div class="footer-text">1&nbsp;|&nbsp;<span class="tracked">P a g e</span></div>
+  </div>
+</section>
+
+<!-- ============================ PAGE 2 : TABLE OF CONTENTS ============================ -->
+<section class="page" id="toc">
+  <div class="page-header">
+    <div class="header-row">
+      <img class="logo-nl" src="assets/logo-netherlands.png" alt="Kingdom of the Netherlands">
+      <div class="header-right">
+        <img class="logo-maaksons" src="assets/logo-maaksons.jpeg" alt="Maaksons Engineering Corporation">
+        <img class="logo-kodifly" src="assets/logo-kodifly.png" alt="Kodifly">
+        <div class="spatialsense-chip"><img class="logo-spatialsense" src="assets/logo-spatialsense.png" alt="Spatialsense"></div>
+      </div>
+    </div>
+    <div class="header-rule"></div>
+  </div>
+  <div class="page-content">
+    <div class="toc-heading">TABLE OF CONTENTS</div>
+    <div class="toc-row"><span class="toc-title">Executive Summary</span><span class="toc-dots"></span><span class="toc-num">3</span></div>
+<div class="toc-row"><span class="toc-title">Coverage, Methodology &amp; Sampled Stations</span><span class="toc-dots"></span><span class="toc-num">4</span></div>
+<div class="toc-row"><span class="toc-title">Pair A &mdash; m-00003 (Severity 2)</span><span class="toc-dots"></span><span class="toc-num">5</span></div>
+<div class="toc-row"><span class="toc-title">Pair B &mdash; m-00039 (Severity 1)</span><span class="toc-dots"></span><span class="toc-num">6</span></div>
+<div class="toc-row"><span class="toc-title">Pair C &mdash; m-00076 (Severity 1)</span><span class="toc-dots"></span><span class="toc-num">7</span></div>
+<div class="toc-row"><span class="toc-title">Pair D &mdash; m-00112 (Severity 2)</span><span class="toc-dots"></span><span class="toc-num">8</span></div>
+<div class="toc-row"><span class="toc-title">Pair E &mdash; m-00149 (Severity 1)</span><span class="toc-dots"></span><span class="toc-num">9</span></div>
+<div class="toc-row"><span class="toc-title">Pair F &mdash; m-00185 (Severity 1)</span><span class="toc-dots"></span><span class="toc-num">10</span></div>
+<div class="toc-row"><span class="toc-title">Pair G &mdash; m-00222 (Severity 2)</span><span class="toc-dots"></span><span class="toc-num">11</span></div>
+<div class="toc-row"><span class="toc-title">Pair H &mdash; m-00258 (Severity 2)</span><span class="toc-dots"></span><span class="toc-num">12</span></div>
+<div class="toc-row"><span class="toc-title">Pair I &mdash; m-00295 (Severity 1)</span><span class="toc-dots"></span><span class="toc-num">13</span></div>
+<div class="toc-row"><span class="toc-title">Pair J &mdash; m-00331 (Severity 1)</span><span class="toc-dots"></span><span class="toc-num">14</span></div>
+<div class="toc-row"><span class="toc-title">Pair K &mdash; m-00368 (Severity 2)</span><span class="toc-dots"></span><span class="toc-num">15</span></div>
+<div class="toc-row"><span class="toc-title">Pair L &mdash; m-00404 (Severity 1)</span><span class="toc-dots"></span><span class="toc-num">16</span></div>
+  </div>
+  <div class="page-footer">
+    <div class="footer-rule"></div>
+    <div class="footer-text">2&nbsp;|&nbsp;<span class="tracked">P a g e</span></div>
+  </div>
+</section>
+
+<!-- ============================ PAGE 3 : EXECUTIVE SUMMARY ============================ -->
+<section class="page" id="exec">
+  <div class="page-header">
+    <div class="header-row">
+      <img class="logo-nl" src="assets/logo-netherlands.png" alt="Kingdom of the Netherlands">
+      <div class="header-right">
+        <img class="logo-maaksons" src="assets/logo-maaksons.jpeg" alt="Maaksons Engineering Corporation">
+        <img class="logo-kodifly" src="assets/logo-kodifly.png" alt="Kodifly">
+        <div class="spatialsense-chip"><img class="logo-spatialsense" src="assets/logo-spatialsense.png" alt="Spatialsense"></div>
+      </div>
+    </div>
+    <div class="header-rule"></div>
+  </div>
+  <div class="page-content">
+    <div class="section-heading">Executive Summary</div>
+    <p class="body-text">Progress between the two scans is primarily characterized by the installation of MEP (Mechanical, Electrical, and Plumbing) services and the transition toward interior finishing. Fire suppression systems and HVAC ductwork have seen the most significant advancement, alongside the initial layout of interior masonry.</p>
+    <ul class="bullet-list">
+      <li><strong>MEP Installation:</strong> Systematic mounting of red fire suppression piping and extension of galvanized HVAC ductwork across various ceiling zones.</li>
+      <li><strong>Interior Finishing:</strong> Initial application of white wall cladding to the central concrete core and marking of structural columns for layout.</li>
+      <li><strong>Masonry:</strong> Installation of brick perimeter layouts on the floor slab to define interior spaces.</li>
+      <li><strong>Site Logistics:</strong> Assembly of new staging frames and significant reorganization of bulk metal materials and conduit for upcoming installation phases.</li>
+    </ul>
+  </div>
+  <div class="page-footer">
+    <div class="footer-rule"></div>
+    <div class="footer-text">3&nbsp;|&nbsp;<span class="tracked">P a g e</span></div>
+  </div>
+</section>
+
+<!-- ============================ PAGE 4 : COVERAGE & METHODOLOGY + SAMPLED STATIONS ============================ -->
+<section class="page" id="coverage">
+  <div class="page-header">
+    <div class="header-row">
+      <img class="logo-nl" src="assets/logo-netherlands.png" alt="Kingdom of the Netherlands">
+      <div class="header-right">
+        <img class="logo-maaksons" src="assets/logo-maaksons.jpeg" alt="Maaksons Engineering Corporation">
+        <img class="logo-kodifly" src="assets/logo-kodifly.png" alt="Kodifly">
+        <div class="spatialsense-chip"><img class="logo-spatialsense" src="assets/logo-spatialsense.png" alt="Spatialsense"></div>
+      </div>
+    </div>
+    <div class="header-rule"></div>
+  </div>
+  <div class="page-content">
+    <div class="section-heading">Coverage and Methodology</div>
+    <p class="body-text">This report is based on a comparison of 12 sampled stations along the 360&deg; walk path. The pipeline identified 402 confident image pairs between the two scans with a mean VPR cosine similarity of 0.948.</p>
+    <p class="body-text"><strong>Units disclaimer:</strong> All geometric distances and trajectory lengths are monocular SLAM units (internal coordinate units), not verified real-world meters.</p>
+    <p class="body-text"><em>Note: Areas of the site not directly visible from the 12 sampled locations were not assessed for this report.</em></p>
+
+    <div class="section-heading" style="margin-top:0.25in;">Sampled Stations</div>
+    <ul class="bullet-list stations-list"><li>Pair A (m-00003) — severity 2; walk 0%; MEP, safety, progress</li>
+<li>Pair B (m-00039) — severity 1; walk 9%; MEP, finishing, progress</li>
+<li>Pair C (m-00076) — severity 1; walk 18%; MEP</li>
+<li>Pair D (m-00112) — severity 2; walk 27%; safety, progress</li>
+<li>Pair E (m-00149) — severity 1; walk 36%; progress</li>
+<li>Pair F (m-00185) — severity 1; walk 45%; finishing, masonry, safety</li>
+<li>Pair G (m-00222) — severity 2; walk 55%; safety, progress</li>
+<li>Pair H (m-00258) — severity 2; walk 64%; finishing, safety</li>
+<li>Pair I (m-00295) — severity 1; walk 73%; finishing, MEP</li>
+<li>Pair J (m-00331) — severity 1; walk 82%; MEP, progress</li>
+<li>Pair K (m-00368) — severity 2; walk 91%; MEP, progress, safety</li>
+<li>Pair L (m-00404) — severity 1; walk 100%; —</li></ul>
+  </div>
+  <div class="page-footer">
+    <div class="footer-rule"></div>
+    <div class="footer-text">4&nbsp;|&nbsp;<span class="tracked">P a g e</span></div>
+  </div>
+</section>
+
+
+<section class="page " id="pair-A">
+    <div class="page-header">
+      <div class="header-row">
+        <img class="logo-nl" src="assets/logo-netherlands.png" alt="Kingdom of the Netherlands">
+        <div class="header-right">
+          <img class="logo-maaksons" src="assets/logo-maaksons.jpeg" alt="Maaksons Engineering Corporation">
+          <img class="logo-kodifly" src="assets/logo-kodifly.png" alt="Kodifly">
+          <div class="spatialsense-chip"><img class="logo-spatialsense" src="assets/logo-spatialsense.png" alt="Spatialsense"></div>
+        </div>
+      </div>
+      <div class="header-rule"></div>
+    </div>
+    <div class="page-content">
+      <div class="pair-title-row">
+        <h2 class="pair-title">Pair A: m-00003</h2>
+        <div class="severity sev-2">Severity 2</div>
+      </div>
+      <div class="thin-rule"></div>
+      <table class="kv-table">
+        <tr><td class="kv-label">Location</td><td class="kv-value">Ceiling structure and central transit corridor between primary concrete pillars.</td></tr>
+<tr><td class="kv-label">Categories</td><td class="kv-value">MEP, safety, progress</td></tr>
+<tr><td class="kv-label">Walk fraction</td><td class="kv-value">0.0%</td></tr>
+<tr><td class="kv-label">Station XY</td><td class="kv-value">(0.036, -0.032)</td></tr>
+<tr><td class="kv-label">Match metrics</td><td class="kv-value">match_confidence=0.912; vpr_cosim=0.931; pose_dist=0.197 u</td></tr>
+<tr><td class="kv-label">Ambiguity</td><td class="kv-value">None.</td></tr>
+<tr><td class="kv-label">Numeric evidence</td><td class="kv-value">match_confidence: 0.912, vpr_cosim: 0.931, pose_dist_units: 0.197</td></tr>
+      </table>
+
+      <div class="scan-caption-row">
+        <div class="scan-caption">Scan 1 &mdash; earlier</div>
+        <div class="scan-caption">Scan 2 &mdash; later</div>
+      </div>
+      <div class="scan-image-row">
+        <img class="scan-image" src="images/pair_A_scan1.png" alt="Pair A Scan 1 - earlier">
+        <img class="scan-image" src="images/pair_A_scan2.png" alt="Pair A Scan 2 - later">
+      </div>
+
+      <h3 class="sub-heading">Detected regions (bounding boxes)</h3>
+      <ul class="bullet-list"><li><span class="tag">[scan2 #0]</span> <span class="region-label">MEP piping</span> — New red fire suppression piping installed along the ceiling beams.</li><li><span class="tag">[scan2 #1]</span> <span class="region-label">Mobile scaffold</span> — Mobile scaffold tower deployed for MEP installation.</li><li><span class="tag">[scan2 #2]</span> <span class="region-label">Trip hazard</span> — Exposed electrical cabling on the floor surface.</li></ul>
+
+      <h3 class="sub-heading">Changes</h3>
+      <ul class="bullet-list"><li>Installation of red fire suppression (MEP) piping along the underside of the concrete ceiling beams in the central and right bays.</li>
+<li>Deployment of a mobile scaffold tower in the central corridor, positioned for overhead installation work.</li></ul>
+
+      <h3 class="sub-heading">Materials &amp; equipment</h3>
+      <ul class="bullet-list"><li>Delivered/Installed: Horizontal red MEP piping.</li>
+<li>Plant: Mobile scaffold tower moved into the interior work zone.</li>
+<li>Bulk: Existing stacks of metallic pipes/conduits remain staged on the far left exterior.</li></ul>
+
+      <h3 class="sub-heading">Issues observed</h3>
+      <ul class="bullet-list"><li>Trip hazard: Loose electrical cabling and extension leads trailing across the concrete floor in high-traffic transit areas.</li>
+<li>Site drainage: Significant standing water in the exterior ground area adjacent to the structure.</li></ul>
+</div>
+    <div class="page-footer">
+      <div class="footer-rule"></div>
+      <div class="footer-text">5&nbsp;|&nbsp;<span class="tracked">P a g e</span></div>
+    </div>
+    </section>
+
+
+<section class="page " id="pair-B">
+    <div class="page-header">
+      <div class="header-row">
+        <img class="logo-nl" src="assets/logo-netherlands.png" alt="Kingdom of the Netherlands">
+        <div class="header-right">
+          <img class="logo-maaksons" src="assets/logo-maaksons.jpeg" alt="Maaksons Engineering Corporation">
+          <img class="logo-kodifly" src="assets/logo-kodifly.png" alt="Kodifly">
+          <div class="spatialsense-chip"><img class="logo-spatialsense" src="assets/logo-spatialsense.png" alt="Spatialsense"></div>
+        </div>
+      </div>
+      <div class="header-rule"></div>
+    </div>
+    <div class="page-content">
+      <div class="pair-title-row">
+        <h2 class="pair-title">Pair B: m-00039</h2>
+        <div class="severity sev-1">Severity 1</div>
+      </div>
+      <div class="thin-rule"></div>
+      <table class="kv-table">
+        <tr><td class="kv-label">Location</td><td class="kv-value">Ceiling (HVAC), central concrete core (wall panels), and column to the left of the core (markings).</td></tr>
+<tr><td class="kv-label">Categories</td><td class="kv-value">MEP, finishing, progress</td></tr>
+<tr><td class="kv-label">Walk fraction</td><td class="kv-value">9.0%</td></tr>
+<tr><td class="kv-label">Station XY</td><td class="kv-value">(0.134, 0.033)</td></tr>
+<tr><td class="kv-label">Match metrics</td><td class="kv-value">match_confidence=0.779; vpr_cosim=0.939; pose_dist=0.613 u</td></tr>
+<tr><td class="kv-label">Ambiguity</td><td class="kv-value">None.</td></tr>
+<tr><td class="kv-label">Numeric evidence</td><td class="kv-value">match_confidence: 0.779, vpr_cosim: 0.939, pose_dist_units: 0.6128</td></tr>
+      </table>
+
+      <div class="scan-caption-row">
+        <div class="scan-caption">Scan 1 &mdash; earlier</div>
+        <div class="scan-caption">Scan 2 &mdash; later</div>
+      </div>
+      <div class="scan-image-row">
+        <img class="scan-image" src="images/pair_B_scan1.png" alt="Pair B Scan 1 - earlier">
+        <img class="scan-image" src="images/pair_B_scan2.png" alt="Pair B Scan 2 - later">
+      </div>
+
+      <h3 class="sub-heading">Detected regions (bounding boxes)</h3>
+      <ul class="bullet-list"><li><span class="tag">[scan2 #0]</span> <span class="region-label">HVAC ductwork</span> — Extended galvanized ductwork and branches on the ceiling.</li><li><span class="tag">[scan2 #1]</span> <span class="region-label">wall panels</span> — Newly installed white panels on the concrete core wall.</li><li><span class="tag">[scan2 #2]</span> <span class="region-label">column markings</span> — Red layout markings on the structural column.</li><li><span class="tag">[scan2 #3]</span> <span class="region-label">mobile scaffold</span> — Mobile scaffold tower positioned for access to the ceiling/upper walls.</li></ul>
+
+      <h3 class="sub-heading">Changes</h3>
+      <ul class="bullet-list"><li>Installation of white horizontal panels/cladding on the lower section of the central concrete core wall.</li>
+<li>Extension and addition of galvanized HVAC ductwork branches on the ceiling.</li>
+<li>Layout markings (red “X”) applied to the structural column located to the left of the central core.</li>
+<li>Mobile scaffolding tower positioned in the right background for overhead work.</li></ul>
+
+      <h3 class="sub-heading">Materials &amp; equipment</h3>
+      <ul class="bullet-list"><li>Delivered: White wall panels/boards (installed on the core).</li>
+<li>Equipment: Mobile scaffold tower on the right side of the floor.</li>
+<li>Stockpiled: Pile of bricks/masonry units at the base of the central core.</li></ul>
+
+      <h3 class="sub-heading">Issues observed</h3>
+      <ul class="bullet-list"><li>None observed.</li></ul>
+</div>
+    <div class="page-footer">
+      <div class="footer-rule"></div>
+      <div class="footer-text">6&nbsp;|&nbsp;<span class="tracked">P a g e</span></div>
+    </div>
+    </section>
+
+
+<section class="page " id="pair-C">
+    <div class="page-header">
+      <div class="header-row">
+        <img class="logo-nl" src="assets/logo-netherlands.png" alt="Kingdom of the Netherlands">
+        <div class="header-right">
+          <img class="logo-maaksons" src="assets/logo-maaksons.jpeg" alt="Maaksons Engineering Corporation">
+          <img class="logo-kodifly" src="assets/logo-kodifly.png" alt="Kodifly">
+          <div class="spatialsense-chip"><img class="logo-spatialsense" src="assets/logo-spatialsense.png" alt="Spatialsense"></div>
+        </div>
+      </div>
+      <div class="header-rule"></div>
+    </div>
+    <div class="page-content">
+      <div class="pair-title-row">
+        <h2 class="pair-title">Pair C: m-00076</h2>
+        <div class="severity sev-1">Severity 1</div>
+      </div>
+      <div class="thin-rule"></div>
+      <table class="kv-table">
+        <tr><td class="kv-label">Location</td><td class="kv-value">Left ceiling area and center background floor.</td></tr>
+<tr><td class="kv-label">Categories</td><td class="kv-value">MEP</td></tr>
+<tr><td class="kv-label">Walk fraction</td><td class="kv-value">18.2%</td></tr>
+<tr><td class="kv-label">Station XY</td><td class="kv-value">(-0.106, 0.085)</td></tr>
+<tr><td class="kv-label">Match metrics</td><td class="kv-value">match_confidence=0.971; vpr_cosim=0.975; pose_dist=0.075 u</td></tr>
+<tr><td class="kv-label">Ambiguity</td><td class="kv-value">None.</td></tr>
+<tr><td class="kv-label">Numeric evidence</td><td class="kv-value">match_confidence: 0.971, vpr_cosim: 0.975, pose_dist_units: 0.0745</td></tr>
+      </table>
+
+      <div class="scan-caption-row">
+        <div class="scan-caption">Scan 1 &mdash; earlier</div>
+        <div class="scan-caption">Scan 2 &mdash; later</div>
+      </div>
+      <div class="scan-image-row">
+        <img class="scan-image" src="images/pair_C_scan1.png" alt="Pair C Scan 1 - earlier">
+        <img class="scan-image" src="images/pair_C_scan2.png" alt="Pair C Scan 2 - later">
+      </div>
+
+      <h3 class="sub-heading">Detected regions (bounding boxes)</h3>
+      <ul class="bullet-list"><li><span class="tag">[scan2 #0]</span> <span class="region-label">fire suppression piping</span> — Newly installed red fire protection pipes running along the ceiling.</li><li><span class="tag">[scan2 #1]</span> <span class="region-label">staged piping</span> — Bulk stack of red conduit/piping staged on the floor.</li></ul>
+
+      <h3 class="sub-heading">Changes</h3>
+      <ul class="bullet-list"><li>Installation of red fire suppression piping on the ceiling along the left side of the corridor, mounted adjacent to the existing galvanized ductwork.</li></ul>
+
+      <h3 class="sub-heading">Materials &amp; equipment</h3>
+      <ul class="bullet-list"><li>Bulk stack of red pipes/conduit remains staged on the floor in the center-left background area.</li>
+<li>Suspended work platform (cradle) remains stationed in the exterior opening on the right side.</li></ul>
+
+      <h3 class="sub-heading">Issues observed</h3>
+      <ul class="bullet-list"><li>None observed.</li></ul>
+</div>
+    <div class="page-footer">
+      <div class="footer-rule"></div>
+      <div class="footer-text">7&nbsp;|&nbsp;<span class="tracked">P a g e</span></div>
+    </div>
+    </section>
+
+
+<section class="page " id="pair-D">
+    <div class="page-header">
+      <div class="header-row">
+        <img class="logo-nl" src="assets/logo-netherlands.png" alt="Kingdom of the Netherlands">
+        <div class="header-right">
+          <img class="logo-maaksons" src="assets/logo-maaksons.jpeg" alt="Maaksons Engineering Corporation">
+          <img class="logo-kodifly" src="assets/logo-kodifly.png" alt="Kodifly">
+          <div class="spatialsense-chip"><img class="logo-spatialsense" src="assets/logo-spatialsense.png" alt="Spatialsense"></div>
+        </div>
+      </div>
+      <div class="header-rule"></div>
+    </div>
+    <div class="page-content">
+      <div class="pair-title-row">
+        <h2 class="pair-title">Pair D: m-00112</h2>
+        <div class="severity sev-2">Severity 2</div>
+      </div>
+      <div class="thin-rule"></div>
+      <table class="kv-table">
+        <tr><td class="kv-label">Location</td><td class="kv-value">Interior open floor area, right-side material staging zone.</td></tr>
+<tr><td class="kv-label">Categories</td><td class="kv-value">safety, progress</td></tr>
+<tr><td class="kv-label">Walk fraction</td><td class="kv-value">27.2%</td></tr>
+<tr><td class="kv-label">Station XY</td><td class="kv-value">(-2.083, 0.140)</td></tr>
+<tr><td class="kv-label">Match metrics</td><td class="kv-value">match_confidence=0.967; vpr_cosim=0.968; pose_dist=0.042 u</td></tr>
+<tr><td class="kv-label">Ambiguity</td><td class="kv-value">None.</td></tr>
+<tr><td class="kv-label">Numeric evidence</td><td class="kv-value">match_confidence: 0.967, vpr_cosim: 0.968, pose_dist_units: 0.04178</td></tr>
+      </table>
+
+      <div class="scan-caption-row">
+        <div class="scan-caption">Scan 1 &mdash; earlier</div>
+        <div class="scan-caption">Scan 2 &mdash; later</div>
+      </div>
+      <div class="scan-image-row">
+        <img class="scan-image" src="images/pair_D_scan1.png" alt="Pair D Scan 1 - earlier">
+        <img class="scan-image" src="images/pair_D_scan2.png" alt="Pair D Scan 2 - later">
+      </div>
+
+      <h3 class="sub-heading">Detected regions (bounding boxes)</h3>
+      <ul class="bullet-list"><li><span class="tag">[scan2 #0]</span> <span class="region-label">staged pipes</span> — Large diameter grey pipes staged on the floor.</li><li><span class="tag">[scan2 #1]</span> <span class="region-label">staged steel</span> — Red structural steel sections staged on the floor.</li><li><span class="tag">[scan2 #2]</span> <span class="region-label">reorganized rebar</span> — Dark steel profiles/rebar laid out in rows for processing or staging.</li><li><span class="tag">[scan1 #3]</span> <span class="region-label">trip hazard cables</span> — Loose cables and hoses coiled and spread across the floor surface.</li></ul>
+
+      <h3 class="sub-heading">Changes</h3>
+      <ul class="bullet-list"><li>None observed.</li></ul>
+
+      <h3 class="sub-heading">Materials &amp; equipment</h3>
+      <ul class="bullet-list"><li>Bulk grey piping staged centrally on the floor remains persistent across both scans.</li>
+<li>Red structural steel sections remain staged along the left wall and in a large pile on the right-hand floor.</li>
+<li>Dark steel profiles/rebar on the far right have been reorganized from a heap into an aligned, parallel row for preparation or inventory.</li></ul>
+
+      <h3 class="sub-heading">Issues observed</h3>
+      <ul class="bullet-list"><li>Significant trip hazards across the floor area due to extensive loose electrical cabling and hoses, particularly on the left side and center-right walkway.</li></ul>
+</div>
+    <div class="page-footer">
+      <div class="footer-rule"></div>
+      <div class="footer-text">8&nbsp;|&nbsp;<span class="tracked">P a g e</span></div>
+    </div>
+    </section>
+
+
+<section class="page " id="pair-E">
+    <div class="page-header">
+      <div class="header-row">
+        <img class="logo-nl" src="assets/logo-netherlands.png" alt="Kingdom of the Netherlands">
+        <div class="header-right">
+          <img class="logo-maaksons" src="assets/logo-maaksons.jpeg" alt="Maaksons Engineering Corporation">
+          <img class="logo-kodifly" src="assets/logo-kodifly.png" alt="Kodifly">
+          <div class="spatialsense-chip"><img class="logo-spatialsense" src="assets/logo-spatialsense.png" alt="Spatialsense"></div>
+        </div>
+      </div>
+      <div class="header-rule"></div>
+    </div>
+    <div class="page-content">
+      <div class="pair-title-row">
+        <h2 class="pair-title">Pair E: m-00149</h2>
+        <div class="severity sev-1">Severity 1</div>
+      </div>
+      <div class="thin-rule"></div>
+      <table class="kv-table">
+        <tr><td class="kv-label">Location</td><td class="kv-value">Center background area beyond the primary structural columns.</td></tr>
+<tr><td class="kv-label">Categories</td><td class="kv-value">progress</td></tr>
+<tr><td class="kv-label">Walk fraction</td><td class="kv-value">36.4%</td></tr>
+<tr><td class="kv-label">Station XY</td><td class="kv-value">(-1.752, 0.083)</td></tr>
+<tr><td class="kv-label">Match metrics</td><td class="kv-value">match_confidence=0.951; vpr_cosim=0.960; pose_dist=0.067 u</td></tr>
+<tr><td class="kv-label">Ambiguity</td><td class="kv-value">None.</td></tr>
+<tr><td class="kv-label">Numeric evidence</td><td class="kv-value">match_confidence: 0.951, vpr_cosim: 0.960, pose_dist_units: 0.067 SLAM units.</td></tr>
+      </table>
+
+      <div class="scan-caption-row">
+        <div class="scan-caption">Scan 1 &mdash; earlier</div>
+        <div class="scan-caption">Scan 2 &mdash; later</div>
+      </div>
+      <div class="scan-image-row">
+        <img class="scan-image" src="images/pair_E_scan1.png" alt="Pair E Scan 1 - earlier">
+        <img class="scan-image" src="images/pair_E_scan2.png" alt="Pair E Scan 2 - later">
+      </div>
+
+      <h3 class="sub-heading">Detected regions (bounding boxes)</h3>
+      <ul class="bullet-list"><li><span class="tag">[scan2 #0]</span> <span class="region-label">new metal staging rack</span> — New metal frame structure assembled in the background.</li><li><span class="tag">[scan2 #1]</span> <span class="region-label">additional staged materials</span> — Increased volume of metal pipes and profiles staged on the floor.</li></ul>
+
+      <h3 class="sub-heading">Changes</h3>
+      <ul class="bullet-list"><li>New metal staging frame/rack assembled in the background work area.</li>
+<li>Increased density of staged metal profiles and piping on the floor in the distant background.</li></ul>
+
+      <h3 class="sub-heading">Materials &amp; equipment</h3>
+      <ul class="bullet-list"><li>Metal staging rack/work table delivered and assembled.</li>
+<li>Bulk metal profiles and pipes staged in the background.</li></ul>
+
+      <h3 class="sub-heading">Issues observed</h3>
+      <ul class="bullet-list"><li>None observed.</li></ul>
+</div>
+    <div class="page-footer">
+      <div class="footer-rule"></div>
+      <div class="footer-text">9&nbsp;|&nbsp;<span class="tracked">P a g e</span></div>
+    </div>
+    </section>
+
+
+<section class="page " id="pair-F">
+    <div class="page-header">
+      <div class="header-row">
+        <img class="logo-nl" src="assets/logo-netherlands.png" alt="Kingdom of the Netherlands">
+        <div class="header-right">
+          <img class="logo-maaksons" src="assets/logo-maaksons.jpeg" alt="Maaksons Engineering Corporation">
+          <img class="logo-kodifly" src="assets/logo-kodifly.png" alt="Kodifly">
+          <div class="spatialsense-chip"><img class="logo-spatialsense" src="assets/logo-spatialsense.png" alt="Spatialsense"></div>
+        </div>
+      </div>
+      <div class="header-rule"></div>
+    </div>
+    <div class="page-content">
+      <div class="pair-title-row">
+        <h2 class="pair-title">Pair F: m-00185</h2>
+        <div class="severity sev-1">Severity 1</div>
+      </div>
+      <div class="thin-rule"></div>
+      <table class="kv-table">
+        <tr><td class="kv-label">Location</td><td class="kv-value">Floor slab in the right-middle ground, between the central support column and the right-side scaffolding.</td></tr>
+<tr><td class="kv-label">Categories</td><td class="kv-value">finishing, masonry, safety</td></tr>
+<tr><td class="kv-label">Walk fraction</td><td class="kv-value">45.4%</td></tr>
+<tr><td class="kv-label">Station XY</td><td class="kv-value">(-2.775, 0.041)</td></tr>
+<tr><td class="kv-label">Match metrics</td><td class="kv-value">match_confidence=0.756; vpr_cosim=0.937; pose_dist=0.651 u</td></tr>
+<tr><td class="kv-label">Ambiguity</td><td class="kv-value">Significant lateral camera offset (pose_dist_units: 0.65) causes parallax on the central curved wall and columns, making depth perception difficult between the two views.</td></tr>
+<tr><td class="kv-label">Numeric evidence</td><td class="kv-value">match_confidence: 0.756, vpr_cosim: 0.937, pose_dist_units: 0.651</td></tr>
+      </table>
+
+      <div class="scan-caption-row">
+        <div class="scan-caption">Scan 1 &mdash; earlier</div>
+        <div class="scan-caption">Scan 2 &mdash; later</div>
+      </div>
+      <div class="scan-image-row">
+        <img class="scan-image" src="images/pair_F_scan1.png" alt="Pair F Scan 1 - earlier">
+        <img class="scan-image" src="images/pair_F_scan2.png" alt="Pair F Scan 2 - later">
+      </div>
+
+      <h3 class="sub-heading">Detected regions (bounding boxes)</h3>
+      <ul class="bullet-list"><li><span class="tag">[scan2 #0]</span> <span class="region-label">brick perimeter layout</span> — New rectangular brick outline laid on the floor slab.</li><li><span class="tag">[scan2 #1]</span> <span class="region-label">safety netting</span> — Additional green safety screening attached to the perimeter scaffolding.</li></ul>
+
+      <h3 class="sub-heading">Changes</h3>
+      <ul class="bullet-list"><li>New brick perimeter layout installed on the floor slab in the right-hand foreground/mid-ground area.</li>
+<li>Additional green debris/safety netting installed across the lower portion of the scaffolding on the right perimeter.</li></ul>
+
+      <h3 class="sub-heading">Materials &amp; equipment</h3>
+      <ul class="bullet-list"><li>Increased presence of green safety netting on the right side of the scene.</li>
+<li>Small stockpile of red bricks used for the new floor perimeter layout.</li>
+<li>Metal ducting sections and framing studs remain staged in the far-left background, similar to scan1.</li></ul>
+
+      <h3 class="sub-heading">Issues observed</h3>
+      <ul class="bullet-list"><li>None observed.</li></ul>
+</div>
+    <div class="page-footer">
+      <div class="footer-rule"></div>
+      <div class="footer-text">10&nbsp;|&nbsp;<span class="tracked">P a g e</span></div>
+    </div>
+    </section>
+
+
+<section class="page " id="pair-G">
+    <div class="page-header">
+      <div class="header-row">
+        <img class="logo-nl" src="assets/logo-netherlands.png" alt="Kingdom of the Netherlands">
+        <div class="header-right">
+          <img class="logo-maaksons" src="assets/logo-maaksons.jpeg" alt="Maaksons Engineering Corporation">
+          <img class="logo-kodifly" src="assets/logo-kodifly.png" alt="Kodifly">
+          <div class="spatialsense-chip"><img class="logo-spatialsense" src="assets/logo-spatialsense.png" alt="Spatialsense"></div>
+        </div>
+      </div>
+      <div class="header-rule"></div>
+    </div>
+    <div class="page-content">
+      <div class="pair-title-row">
+        <h2 class="pair-title">Pair G: m-00222</h2>
+        <div class="severity sev-2">Severity 2</div>
+      </div>
+      <div class="thin-rule"></div>
+      <table class="kv-table">
+        <tr><td class="kv-label">Location</td><td class="kv-value">Interior floor area across the scene, particularly near the center pillars and left-side framing stockpile.</td></tr>
+<tr><td class="kv-label">Categories</td><td class="kv-value">safety, progress</td></tr>
+<tr><td class="kv-label">Walk fraction</td><td class="kv-value">54.6%</td></tr>
+<tr><td class="kv-label">Station XY</td><td class="kv-value">(-3.580, 0.036)</td></tr>
+<tr><td class="kv-label">Match metrics</td><td class="kv-value">match_confidence=0.964; vpr_cosim=0.970; pose_dist=0.038 u</td></tr>
+<tr><td class="kv-label">Ambiguity</td><td class="kv-value">None.</td></tr>
+<tr><td class="kv-label">Numeric evidence</td><td class="kv-value">match_confidence: 0.964, pose_dist_units: 0.038443451268083906</td></tr>
+      </table>
+
+      <div class="scan-caption-row">
+        <div class="scan-caption">Scan 1 &mdash; earlier</div>
+        <div class="scan-caption">Scan 2 &mdash; later</div>
+      </div>
+      <div class="scan-image-row">
+        <img class="scan-image" src="images/pair_G_scan1.png" alt="Pair G Scan 1 - earlier">
+        <img class="scan-image" src="images/pair_G_scan2.png" alt="Pair G Scan 2 - later">
+      </div>
+
+      <h3 class="sub-heading">Detected regions (bounding boxes)</h3>
+      <ul class="bullet-list"><li><span class="tag">[scan2 #0]</span> <span class="region-label">metal framing stockpile</span> — Large stockpile of metal framing/studs profiles.</li><li><span class="tag">[scan2 #1]</span> <span class="region-label">pipe bundle</span> — Bundled metal conduits/pipes staged on the floor.</li><li><span class="tag">[scan2 #2]</span> <span class="region-label">scrap metal pile</span> — Pile of loose rebar and scrap metal debris.</li><li><span class="tag">[scan2 #3]</span> <span class="region-label">safety netting</span> — Temporary green safety mesh partition.</li><li><span class="tag">[scan2 #4]</span> <span class="region-label">blue storage drum</span> — Blue plastic barrel used for onsite storage or waste.</li></ul>
+
+      <h3 class="sub-heading">Changes</h3>
+      <ul class="bullet-list"><li>None observed.</li></ul>
+
+      <h3 class="sub-heading">Materials &amp; equipment</h3>
+      <ul class="bullet-list"><li>Bulk stockpile of metal framing profiles and studs remains staged in the left foreground.</li>
+<li>Bundled metal pipes and conduits remain staged near the center-left pillar.</li>
+<li>Large pile of scrap metal/rebar remains on the floor in the center-right area.</li>
+<li>Multiple blue plastic storage drums and green safety mesh partitions are present in both scans.</li>
+<li>Small quantity of staged bags or equipment appeared near the center-left pipe bundles in scan 2.</li></ul>
+
+      <h3 class="sub-heading">Issues observed</h3>
+      <ul class="bullet-list"><li>Persistent floor clutter: The presence of loose pipes, scrap metal, and trailing cables on the floor across the main walking paths creates tripping hazards.</li>
+<li>Unprotected edges: While green safety mesh is present, large sections of the building perimeter appear open and lack robust guardrails.</li></ul>
+</div>
+    <div class="page-footer">
+      <div class="footer-rule"></div>
+      <div class="footer-text">11&nbsp;|&nbsp;<span class="tracked">P a g e</span></div>
+    </div>
+    </section>
+
+
+<section class="page " id="pair-H">
+    <div class="page-header">
+      <div class="header-row">
+        <img class="logo-nl" src="assets/logo-netherlands.png" alt="Kingdom of the Netherlands">
+        <div class="header-right">
+          <img class="logo-maaksons" src="assets/logo-maaksons.jpeg" alt="Maaksons Engineering Corporation">
+          <img class="logo-kodifly" src="assets/logo-kodifly.png" alt="Kodifly">
+          <div class="spatialsense-chip"><img class="logo-spatialsense" src="assets/logo-spatialsense.png" alt="Spatialsense"></div>
+        </div>
+      </div>
+      <div class="header-rule"></div>
+    </div>
+    <div class="page-content">
+      <div class="pair-title-row">
+        <h2 class="pair-title">Pair H: m-00258</h2>
+        <div class="severity sev-2">Severity 2</div>
+      </div>
+      <div class="thin-rule"></div>
+      <table class="kv-table">
+        <tr><td class="kv-label">Location</td><td class="kv-value">Central floor area, adjacent to the primary concrete support column and material stockpiles.</td></tr>
+<tr><td class="kv-label">Categories</td><td class="kv-value">finishing, safety</td></tr>
+<tr><td class="kv-label">Walk fraction</td><td class="kv-value">63.6%</td></tr>
+<tr><td class="kv-label">Station XY</td><td class="kv-value">(-3.895, 0.042)</td></tr>
+<tr><td class="kv-label">Match metrics</td><td class="kv-value">match_confidence=0.970; vpr_cosim=0.973; pose_dist=0.025 u</td></tr>
+<tr><td class="kv-label">Ambiguity</td><td class="kv-value">None.</td></tr>
+<tr><td class="kv-label">Numeric evidence</td><td class="kv-value">match_confidence: 0.970, vpr_cosim: 0.973, pose_dist_units: 0.0246</td></tr>
+      </table>
+
+      <div class="scan-caption-row">
+        <div class="scan-caption">Scan 1 &mdash; earlier</div>
+        <div class="scan-caption">Scan 2 &mdash; later</div>
+      </div>
+      <div class="scan-image-row">
+        <img class="scan-image" src="images/pair_H_scan1.png" alt="Pair H Scan 1 - earlier">
+        <img class="scan-image" src="images/pair_H_scan2.png" alt="Pair H Scan 2 - later">
+      </div>
+
+      <h3 class="sub-heading">Detected regions (bounding boxes)</h3>
+      <ul class="bullet-list"><li><span class="tag">[scan1 #0]</span> <span class="region-label">staged metal studs</span> — A single, organized bundle of metal framing profiles staged on the floor.</li><li><span class="tag">[scan2 #1]</span> <span class="region-label">expanded material staging</span> — Additional metal studs delivered and spread across a wider floor area.</li><li><span class="tag">[scan2 #2]</span> <span class="region-label">hazard tape</span> — Red and white hazard/demarcation tape placed on the floor.</li></ul>
+
+      <h3 class="sub-heading">Changes</h3>
+      <ul class="bullet-list"><li>None observed.</li></ul>
+
+      <h3 class="sub-heading">Materials &amp; equipment</h3>
+      <ul class="bullet-list"><li>Expanded staging of metal framing studs/channels in the central floor area; the inventory has increased from a single tidy bundle in scan 1 to a larger, more dispersed collection in scan 2.</li>
+<li>White horizontal cladding or decking panels remain staged against the central partition wall, showing no significant change in quantity.</li></ul>
+
+      <h3 class="sub-heading">Issues observed</h3>
+      <ul class="bullet-list"><li>Trip hazards and access obstruction: Metal framing materials are spread across the central walkway in scan 2, coupled with personnel resting in the immediate staging area.</li>
+<li>Red and white safety/demarcation tape has been laid on the floor in the right foreground of scan 2, indicating a newly designated restricted or hazardous zone.</li></ul>
+</div>
+    <div class="page-footer">
+      <div class="footer-rule"></div>
+      <div class="footer-text">12&nbsp;|&nbsp;<span class="tracked">P a g e</span></div>
+    </div>
+    </section>
+
+
+<section class="page " id="pair-I">
+    <div class="page-header">
+      <div class="header-row">
+        <img class="logo-nl" src="assets/logo-netherlands.png" alt="Kingdom of the Netherlands">
+        <div class="header-right">
+          <img class="logo-maaksons" src="assets/logo-maaksons.jpeg" alt="Maaksons Engineering Corporation">
+          <img class="logo-kodifly" src="assets/logo-kodifly.png" alt="Kodifly">
+          <div class="spatialsense-chip"><img class="logo-spatialsense" src="assets/logo-spatialsense.png" alt="Spatialsense"></div>
+        </div>
+      </div>
+      <div class="header-rule"></div>
+    </div>
+    <div class="page-content">
+      <div class="pair-title-row">
+        <h2 class="pair-title">Pair I: m-00295</h2>
+        <div class="severity sev-1">Severity 1</div>
+      </div>
+      <div class="thin-rule"></div>
+      <table class="kv-table">
+        <tr><td class="kv-label">Location</td><td class="kv-value">Center-left of the frame, adjacent to the central structural column and main interior path.</td></tr>
+<tr><td class="kv-label">Categories</td><td class="kv-value">finishing, MEP</td></tr>
+<tr><td class="kv-label">Walk fraction</td><td class="kv-value">72.8%</td></tr>
+<tr><td class="kv-label">Station XY</td><td class="kv-value">(-4.445, 0.097)</td></tr>
+<tr><td class="kv-label">Match metrics</td><td class="kv-value">match_confidence=0.860; vpr_cosim=0.894; pose_dist=0.121 u</td></tr>
+<tr><td class="kv-label">Ambiguity</td><td class="kv-value">Extreme low-light conditions in scan1 make it difficult to confirm the exact quantity of materials previously staged on the floor.</td></tr>
+<tr><td class="kv-label">Numeric evidence</td><td class="kv-value">match_confidence: 0.860, vpr_cosim: 0.894, pose_dist_units: 0.121</td></tr>
+      </table>
+
+      <div class="scan-caption-row">
+        <div class="scan-caption">Scan 1 &mdash; earlier</div>
+        <div class="scan-caption">Scan 2 &mdash; later</div>
+      </div>
+      <div class="scan-image-row">
+        <img class="scan-image" src="images/pair_I_scan1.png" alt="Pair I Scan 1 - earlier">
+        <img class="scan-image" src="images/pair_I_scan2.png" alt="Pair I Scan 2 - later">
+      </div>
+
+      <h3 class="sub-heading">Detected regions (bounding boxes)</h3>
+      <ul class="bullet-list"><li><span class="tag">[scan1 #0]</span> <span class="region-label">staged pipes/profiles</span> — Horizontal metal materials staged on the floor in the earlier walk.</li><li><span class="tag">[scan2 #1]</span> <span class="region-label">delivered frames</span> — Stack of white window/door frames delivered and staged near the column in the later walk.</li></ul>
+
+      <h3 class="sub-heading">Changes</h3>
+      <ul class="bullet-list"><li>None observed. Structural elements, ceiling-mounted MEP ductwork, and wall finishes remain consistent between scans despite significant differences in ambient lighting.</li></ul>
+
+      <h3 class="sub-heading">Materials &amp; equipment</h3>
+      <ul class="bullet-list"><li>Delivered: Large quantity of white metal frames (likely window or door sub-frames) staged near the central interior column in scan2.</li>
+<li>Removed: A horizontal rack of long metal pipes or profiles visible in scan1 has been removed or relocated from the central staging area.</li>
+<li>Staged: A blue mobile scaffold unit is visible on the far right in scan2 (this may have been present but obscured by darkness in scan1).</li></ul>
+
+      <h3 class="sub-heading">Issues observed</h3>
+      <ul class="bullet-list"><li>None observed.</li></ul>
+</div>
+    <div class="page-footer">
+      <div class="footer-rule"></div>
+      <div class="footer-text">13&nbsp;|&nbsp;<span class="tracked">P a g e</span></div>
+    </div>
+    </section>
+
+
+<section class="page " id="pair-J">
+    <div class="page-header">
+      <div class="header-row">
+        <img class="logo-nl" src="assets/logo-netherlands.png" alt="Kingdom of the Netherlands">
+        <div class="header-right">
+          <img class="logo-maaksons" src="assets/logo-maaksons.jpeg" alt="Maaksons Engineering Corporation">
+          <img class="logo-kodifly" src="assets/logo-kodifly.png" alt="Kodifly">
+          <div class="spatialsense-chip"><img class="logo-spatialsense" src="assets/logo-spatialsense.png" alt="Spatialsense"></div>
+        </div>
+      </div>
+      <div class="header-rule"></div>
+    </div>
+    <div class="page-content">
+      <div class="pair-title-row">
+        <h2 class="pair-title">Pair J: m-00331</h2>
+        <div class="severity sev-1">Severity 1</div>
+      </div>
+      <div class="thin-rule"></div>
+      <table class="kv-table">
+        <tr><td class="kv-label">Location</td><td class="kv-value">Right-hand corridor ceiling and ceiling slab adjacent to central columns.</td></tr>
+<tr><td class="kv-label">Categories</td><td class="kv-value">MEP, progress</td></tr>
+<tr><td class="kv-label">Walk fraction</td><td class="kv-value">81.8%</td></tr>
+<tr><td class="kv-label">Station XY</td><td class="kv-value">(-5.354, 0.133)</td></tr>
+<tr><td class="kv-label">Match metrics</td><td class="kv-value">match_confidence=0.970; vpr_cosim=0.975; pose_dist=0.007 u</td></tr>
+<tr><td class="kv-label">Ambiguity</td><td class="kv-value">None.</td></tr>
+<tr><td class="kv-label">Numeric evidence</td><td class="kv-value">match_confidence: 0.970, vpr_cosim: 0.975, pose_dist_units: 0.007009109466209429</td></tr>
+      </table>
+
+      <div class="scan-caption-row">
+        <div class="scan-caption">Scan 1 &mdash; earlier</div>
+        <div class="scan-caption">Scan 2 &mdash; later</div>
+      </div>
+      <div class="scan-image-row">
+        <img class="scan-image" src="images/pair_J_scan1.png" alt="Pair J Scan 1 - earlier">
+        <img class="scan-image" src="images/pair_J_scan2.png" alt="Pair J Scan 2 - later">
+      </div>
+
+      <h3 class="sub-heading">Detected regions (bounding boxes)</h3>
+      <ul class="bullet-list"><li><span class="tag">[scan2 #0]</span> <span class="region-label">new ductwork</span> — New silver metallic ducting installed along the corridor ceiling.</li><li><span class="tag">[scan1 #1]</span> <span class="region-label">staged conduit</span> — Persistent bundle of materials staged near the column.</li></ul>
+
+      <h3 class="sub-heading">Changes</h3>
+      <ul class="bullet-list"><li>Installation of MEP services (ductwork) in the ceiling of the right-hand corridor.</li>
+<li>Additional electrical or mechanical hangers installed on the ceiling slab near the center-right column.</li></ul>
+
+      <h3 class="sub-heading">Materials &amp; equipment</h3>
+      <ul class="bullet-list"><li>Staged bundles of metal conduit or rebar remain near the interior column (left-center); volume appears consistent between scans.</li>
+<li>Green waste/storage drum remains in place near the central ramp structure.</li></ul>
+
+      <h3 class="sub-heading">Issues observed</h3>
+      <ul class="bullet-list"><li>None observed. (Hazard tape is present and delimiting the edge of the floor slab.)</li></ul>
+</div>
+    <div class="page-footer">
+      <div class="footer-rule"></div>
+      <div class="footer-text">14&nbsp;|&nbsp;<span class="tracked">P a g e</span></div>
+    </div>
+    </section>
+
+
+<section class="page " id="pair-K">
+    <div class="page-header">
+      <div class="header-row">
+        <img class="logo-nl" src="assets/logo-netherlands.png" alt="Kingdom of the Netherlands">
+        <div class="header-right">
+          <img class="logo-maaksons" src="assets/logo-maaksons.jpeg" alt="Maaksons Engineering Corporation">
+          <img class="logo-kodifly" src="assets/logo-kodifly.png" alt="Kodifly">
+          <div class="spatialsense-chip"><img class="logo-spatialsense" src="assets/logo-spatialsense.png" alt="Spatialsense"></div>
+        </div>
+      </div>
+      <div class="header-rule"></div>
+    </div>
+    <div class="page-content">
+      <div class="pair-title-row">
+        <h2 class="pair-title">Pair K: m-00368</h2>
+        <div class="severity sev-2">Severity 2</div>
+      </div>
+      <div class="thin-rule"></div>
+      <table class="kv-table">
+        <tr><td class="kv-label">Location</td><td class="kv-value">Floor level, spanning from the left curved wall to the open area on the right.</td></tr>
+<tr><td class="kv-label">Categories</td><td class="kv-value">MEP, progress, safety</td></tr>
+<tr><td class="kv-label">Walk fraction</td><td class="kv-value">91.0%</td></tr>
+<tr><td class="kv-label">Station XY</td><td class="kv-value">(-2.588, 0.128)</td></tr>
+<tr><td class="kv-label">Match metrics</td><td class="kv-value">match_confidence=0.915; vpr_cosim=0.935; pose_dist=0.195 u</td></tr>
+<tr><td class="kv-label">Ambiguity</td><td class="kv-value">None.</td></tr>
+<tr><td class="kv-label">Numeric evidence</td><td class="kv-value">match_confidence 0.915, vpr_cosim 0.935, pose_dist_units 0.1947.</td></tr>
+      </table>
+
+      <div class="scan-caption-row">
+        <div class="scan-caption">Scan 1 &mdash; earlier</div>
+        <div class="scan-caption">Scan 2 &mdash; later</div>
+      </div>
+      <div class="scan-image-row">
+        <img class="scan-image" src="images/pair_K_scan1.png" alt="Pair K Scan 1 - earlier">
+        <img class="scan-image" src="images/pair_K_scan2.png" alt="Pair K Scan 2 - later">
+      </div>
+
+      <h3 class="sub-heading">Detected regions (bounding boxes)</h3>
+      <ul class="bullet-list"><li><span class="tag">[scan2 #0]</span> <span class="region-label">Staged conduit</span> — Increased volume of red conduit piping staged along the left wall.</li><li><span class="tag">[scan2 #1]</span> <span class="region-label">Laid conduit</span> — Additional conduit piping spread across the floor surface near the column.</li></ul>
+
+      <h3 class="sub-heading">Changes</h3>
+      <ul class="bullet-list"><li>Significant increase in red conduit piping staged along the base of the curved interior wall.</li>
+<li>Additional red conduit piping laid flat across the floor surface in the open area to the right of the central column.</li></ul>
+
+      <h3 class="sub-heading">Materials &amp; equipment</h3>
+      <ul class="bullet-list"><li>Delivered: Bulk quantities of red electrical/utility conduit piping.</li></ul>
+
+      <h3 class="sub-heading">Issues observed</h3>
+      <ul class="bullet-list"><li>Trip hazard: Red conduit piping is spread across the floor area in the right-hand bay, obstructing clear foot traffic paths.</li></ul>
+</div>
+    <div class="page-footer">
+      <div class="footer-rule"></div>
+      <div class="footer-text">15&nbsp;|&nbsp;<span class="tracked">P a g e</span></div>
+    </div>
+    </section>
+
+
+<section class="page " id="pair-L">
+    <div class="page-header">
+      <div class="header-row">
+        <img class="logo-nl" src="assets/logo-netherlands.png" alt="Kingdom of the Netherlands">
+        <div class="header-right">
+          <img class="logo-maaksons" src="assets/logo-maaksons.jpeg" alt="Maaksons Engineering Corporation">
+          <img class="logo-kodifly" src="assets/logo-kodifly.png" alt="Kodifly">
+          <div class="spatialsense-chip"><img class="logo-spatialsense" src="assets/logo-spatialsense.png" alt="Spatialsense"></div>
+        </div>
+      </div>
+      <div class="header-rule"></div>
+    </div>
+    <div class="page-content">
+      <div class="pair-title-row">
+        <h2 class="pair-title">Pair L: m-00404</h2>
+        <div class="severity sev-1">Severity 1</div>
+      </div>
+      <div class="thin-rule"></div>
+      <table class="kv-table">
+        <tr><td class="kv-label">Location</td><td class="kv-value">Central structural wall and surrounding upper and lower floor plates.</td></tr>
+<tr><td class="kv-label">Categories</td><td class="kv-value">None.</td></tr>
+<tr><td class="kv-label">Walk fraction</td><td class="kv-value">100.0%</td></tr>
+<tr><td class="kv-label">Station XY</td><td class="kv-value">(-2.187, 0.030)</td></tr>
+<tr><td class="kv-label">Match metrics</td><td class="kv-value">match_confidence=0.876; vpr_cosim=0.886; pose_dist=0.140 u</td></tr>
+<tr><td class="kv-label">Ambiguity</td><td class="kv-value">Variations in the draping and tension of the green safety netting, the removal of a portable ladder (visible in scan1), and the presence of workers (scan2) are transient changes and do not reflect permanent construction progress.</td></tr>
+<tr><td class="kv-label">Numeric evidence</td><td class="kv-value">match_confidence: 0.876, vpr_cosim: 0.886, pose_dist_units: 0.140.</td></tr>
+      </table>
+
+      <div class="scan-caption-row">
+        <div class="scan-caption">Scan 1 &mdash; earlier</div>
+        <div class="scan-caption">Scan 2 &mdash; later</div>
+      </div>
+      <div class="scan-image-row">
+        <img class="scan-image" src="images/pair_L_scan1.png" alt="Pair L Scan 1 - earlier">
+        <img class="scan-image" src="images/pair_L_scan2.png" alt="Pair L Scan 2 - later">
+      </div>
+
+      <h3 class="sub-heading">Detected regions (bounding boxes)</h3>
+      <ul class="bullet-list"><li>No bounding boxes returned for this pair.</li></ul>
+
+      <h3 class="sub-heading">Changes</h3>
+      <ul class="bullet-list"><li>None observed.</li></ul>
+
+      <h3 class="sub-heading">Materials &amp; equipment</h3>
+      <ul class="bullet-list"><li>None observed.</li></ul>
+
+      <h3 class="sub-heading">Issues observed</h3>
+      <ul class="bullet-list"><li>None observed.</li></ul>
+</div>
+    <div class="page-footer">
+      <div class="footer-rule"></div>
+      <div class="footer-text">16&nbsp;|&nbsp;<span class="tracked">P a g e</span></div>
+    </div>
+    </section>
+
+
+</body>
+</html>

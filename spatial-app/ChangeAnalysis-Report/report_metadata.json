@@ -1,0 +1,27 @@
+{
+
+  "cover_title": "CONSTRUCTION SITE",
+  "report_title": "SITE CONDITION REPORT",
+  "report_subtitle": "AUTOMATED 360° SITE WALK ANALYSIS",
+  "walk_line": "SITE WALK — 30th July (3rd Floor)",
+
+  "project_name": "Maaksons Celestia Tower",
+  "site_location": "Lahore, Pakistan",
+  "project_code": "",
+  "client": "",
+  "contractor": "Maaksons Engineering Corporation (MEC)",
+  "report_author": "Kodifly / Spatialsense",
+  "report_type": "Site Condition Report",
+
+  "walk_label": "Site walk",
+  "scan_date": "2026-07-30",
+
+  "purpose": "This document presents a structured visual record of a single 360° site walk. For each observation point, the report shows an annotated photograph, describes what is visible, notes materials and equipment in view, and flags site issues relevant to construction management and supervision.",
+
+  "logos": {
+    "netherlands": false,
+    "maaksons": true,
+    "kodifly": true,
+    "spatialsense": true
+  }
+}
