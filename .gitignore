@@ -1,0 +1,59 @@
+# ── Secrets ──────────────────────────────────────────────────────────────────
+.env
+*.key
+secrets/
+
+# ── Large runtime data (kept as symlinks to originals) ───────────────────────
+vpa-pipeline/data/runs/
+spatial-app/outputs/
+
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.dist-info/
+.venv/
+venv/
+env/
+.Python
+
+# ── Node / Frontend ───────────────────────────────────────────────────────────
+node_modules/
+spatial-app/frontend/dist/
+
+# ── HuggingFace / model caches ───────────────────────────────────────────────
+.cache/
+*.pt
+*.bin
+*.safetensors
+# EDM checkpoint lives at spatial-app/pipeline/edm/model.pt locally; do not commit
+
+# ── Jupyter ──────────────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ── OS / editor ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# ── Docker build cache ───────────────────────────────────────────────────────
+vpa-pipeline/docker/wheels/*.whl
+
+# ── Generated PDFs / report outputs in ChangeAnalysis-Report ─────────────────
+vpa-pipeline/ChangeAnalysis-Report/*.pdf
+spatial-app/ChangeAnalysis-Report/*.pdf
+vpa-pipeline/ChangeAnalysis-Report/images/
+spatial-app/ChangeAnalysis-Report/images/
+vpa-pipeline/ChangeAnalysis-Report/README.txt
+spatial-app/ChangeAnalysis-Report/README.txt
+spatial-app/ChangeAnalysis-Report/last_build_meta.json
