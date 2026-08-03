@@ -19,7 +19,7 @@ outputs/
 # ML model caches
 model_cache/
 *.pt
-!pipeline/edm/model.pt
+# pipeline/edm/model.pt is local-only; not committed
 
 # SigLIP embedding caches (inside run outputs)
 siglip_cache/
