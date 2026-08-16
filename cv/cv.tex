@@ -1,0 +1,269 @@
+\documentclass[9.5pt, letterpaper]{article}
+
+\usepackage[
+    ignoreheadfoot,
+    top=0.75 cm,
+    bottom=0.75 cm,
+    left=1.1 cm,
+    right=1.5 cm,
+    footskip=0.4 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0, 0, 0}
+\definecolor{linkColor}{RGB}{51, 51, 102}
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+
+\usepackage[
+    pdftitle={Sarim Malik - CV},
+    pdfauthor={Sarim Malik},
+    colorlinks=true,
+    urlcolor=linkColor
+]{hyperref}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+\usepackage{charter}
+
+\raggedright
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0.15cm}
+\pagenumbering{gobble}
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\normalsize}{}{0pt}{}[\vspace{0.5pt}\titlerule]
+
+\titlespacing{\section}{-1pt}{0.07 cm}{0.04 cm}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$}
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.02 cm,
+        parsep=0.01 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0 cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{0 cm + 0.00001 cm}{0 cm + 0.00001 cm}
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.1 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\linespread{1.3}
+}{
+    \par\kern\topsep
+}
+
+\let\hrefWithoutArrow\href
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{$|$}
+
+    \begin{header}
+        {\centering\fontsize{16pt}{16}\selectfont Sarim Malik\par}
+
+        \vspace{1pt}
+
+        \small
+        \mbox{\href{https://s4rmx-dev.vercel.app/}{\color{linkColor}s4rmx-dev.vercel.app}}%
+        \kern 5.0pt%
+        \AND%
+        \kern 5.0pt%
+        \mbox{\href{mailto:26100129@lums.edu.pk}{\color{linkColor}26100129@lums.edu.pk}}%
+        \kern 5.0pt%
+        \AND%
+        \kern 5.0pt%
+        \mbox{\href{tel:+923460000168}{\color{linkColor}+92 346 0000168}}%
+        \kern 5.0pt%
+        \AND%
+        \kern 5.0pt%
+        \mbox{\href{https://www.linkedin.com/in/s-malik10/}{\color{linkColor}linkedin.com/in/s-malik10}}%
+        \kern 5.0pt%
+        \AND%
+        \kern 5.0pt%
+        \mbox{\href{https://github.com/s-malix21}{\color{linkColor}github.com/s-malix21}}%
+    \end{header}
+
+    \vspace{1pt}
+
+    % ---------------------------------------------------------------
+    \section{Education}
+
+        \begin{twocolentry}{Sept 2022 – May 2026}
+            \textbf{Lahore University of Management Sciences (LUMS)}, BS Computer Science
+        \end{twocolentry}
+        \vspace{0.01cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item GPA: 3.55/4.0 \quad Dean's Honor List 2023, 2025 \quad \textbf{Coursework:} Advanced Topics in ML, Deep Learning, Computer Vision, Generative AI, Algorithms, Databases, MLOps, Software Engineering
+                \item LUMS Sports Medal and Distinction; Captain (Varsity Swimming Team)
+            \end{highlights}
+        \end{onecolentry}
+
+    % ---------------------------------------------------------------
+    \section{Experience}
+
+        \vspace{0.02cm}
+
+        \begin{twocolentry}{Jan 2026 – Present}
+            \textbf{Computer Vision Engineer} — \href{https://www.kodifly.com}{\color{linkColor}Kodifly}}
+        \end{twocolentry}
+        \vspace{0.01cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Developing computer vision pipelines for 3D reconstruction and automated semantic segmentation of road infrastructure assets from panoramic imagery and LiDAR point cloud data, leveraging SAM-3, unsupervised clustering algorithms, and annotation workflows.
+                \item Built Spatial GPT: dual 360° site-walk pipelines for construction progress and object intelligence --- Stella VSLAM scan alignment with DINOv2 place recognition and pose-gated frame pairing, plus SigLIP retrieval, VLM detection/VQA, and multi-view instance tracking for chat-based site queries and client change reports.
+                \item Engineered an end-to-end geospatial encroachment detection system for drone-surveyed urban areas, combining SAM-3 orthophoto segmentation with cadastral ground-truth alignment via IoU-based instance deduplication and containment-ratio scoring to automatically flag unauthorised structures.
+                \item Engineered a model comparison suite for DepthAnything V3 (BASE through NESTED-GIANT-LARGE) as an SfM-free 3DGS initialization strategy on dynamic scenes, systematically characterizing failure modes (radial depth bias, scale inconsistency, Sim3 drift).
+                
+
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.02cm}
+
+        \begin{twocolentry}{June 2025 – Present}
+            \textbf{Research Intern} — CV \& Graphics Lab, LUMS \quad \href{https://scholar.google.com.pk/citations?user=Gk3G9N0AAAAJ&hl=en}{\color{linkColor}Dr. Murtaza Taj}
+        \end{twocolentry}
+        \vspace{0.01cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Research on \textbf{Dynamic Temperature Scaling (DTS)} for federated visual recognition: a lightweight client-local module that absorbs a poorly chosen global learning rate inside the softmax loss via learned per-client temperature, leaving server aggregation and communication unchanged.
+                \item Synergistic add-on to six FL optimizers on CIFAR-100 ($\sim$1.3\% params, $<$5\% wall-clock); as a standalone controller, $+2.33$--$5.53$\,pp over FedAvg across Dirichlet heterogeneity, and the only untuned intervention we tested that never falls below the base optimizer over a $100\times$ learning-rate range (where static temperature and adaptive LRs fail). ACCV 2026 draft.
+                \item \textbf{Teaching Assistant:} CS 331 (Foundations of AI/ML); CS 437 (Deep Learning) \& AI 500 (grad AI).
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.02cm}
+
+        \begin{twocolentry}{Jun 2024 – Sept 2024}
+            \textbf{Research Assistant} — National University of Singapore \quad \href{https://scholar.google.com/citations?user=PpqtJhYAAAAJ&hl=en}{\color{linkColor}Dr. Martin Mattsson}
+        \end{twocolentry}
+        \vspace{0.01cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Digitized 40+ years of census data via a Google Cloud Vision OCR pipeline; achieved \textbf{90\%+} settlement matching accuracy with a novel weighted string-matching algorithm; integrated QGIS and satellite imagery for georeferenced spatial validation.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.02cm}
+
+
+    % ---------------------------------------------------------------
+    \section{Projects}
+
+        \begin{twocolentry}{\href{https://github.com/UmerRajaKodifly/Decoupled-FARM}{\color{linkColor}\underline{UmerRajaKodifly/Decoupled-FARM}}}
+            \textbf{Decoupled-FARM: Open-Vocabulary 3D Spatial Memory}
+        \end{twocolentry}
+        \vspace{0.01cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Decoupled FARM's Gaussian association core from live RGB-D robotics into a Docker-orchestrated pipeline on monocular 360° construction walkthroughs: Stella VSLAM Dense (metric trajectory + dense cloud), DA3 metric depth scale-aligned via sparse landmarks, and four cube-face pinhole views per keyframe for downstream CV.
+                \item Open-vocab detection (YOLOE/SAM3 on construction lexicon) with DINOv3 mask-pooled embeddings lifts 2D masks to world Gaussians; Hellinger + cosine union-find fusion with per-face cannot-link and margin-stabilised multi-view label voting builds persistent object identities without scene-specific training.
+                \item Stella dense-cloud inlier assignment with depth-occlusion gating tightens inflated fused covariances; best-view crop selection attaches inspectable RGB evidence per object --- persistent \texttt{scene\_state.pt} maps for spatial memory inspection and future VLM caption/retrieval.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.02cm}
+
+        \begin{twocolentry}{}
+            \textbf{Occlusion-Aware 2D$\rightarrow$3D Visual Grounding for 3DGS}
+        \end{twocolentry}
+        \vspace{0.01cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Text-prompted instance grounding in Gaussian Splatting scenes: multi-view SAM masks, depth-percentile filtering to cut background bleed under occlusion, then multi-view vote accumulation and clustering into 3D instances --- inference-only, no scene-specific training.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.02cm}
+
+        \begin{twocolentry}{\href{https://github.com/s-malix21/sfm-3d-reconstruction}{\color{linkColor}\underline{s-malix21/sfm-3d}}}
+            \textbf{Landmark 3D Reconstruction \& AR Visualization}
+        \end{twocolentry}
+        \vspace{0.01cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Full SfM pipeline (OpenCV, Open3D) — feature extraction, incremental bundle adjustment, dense point cloud generation — reconstructing the Brandenburg Gate from unordered images; ARCore + Flutter for real-time 6-DoF mobile AR visualization.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.02cm}
+
+        \begin{twocolentry}{\href{https://github.com/s-malix21/SLIC}{\color{linkColor}\underline{s-malix21/SLIC}}}
+            \textbf{Temperature-Conditioned Sharpness Minimization in FL}
+        \end{twocolentry}
+        \vspace{0.01cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Extended FedSAM with client-local adaptive temperature MLPs in a 6-phase SAM optimization pipeline, probing interactions between temperature-modulated effective LRs and perturbation radii under non-IID distributions.
+            \end{highlights}
+        \end{onecolentry}
+
+        \vspace{0.02cm}
+
+        \begin{twocolentry}{}
+            \textbf{CV-Based Traffic Analysis}
+        \end{twocolentry}
+        \vspace{0.01cm}
+        \begin{onecolentry}
+            \begin{highlights}
+                \item Built an end-to-end License Plate Recognition system using YOLO for detection, a custom CNN for character recognition, and OpenCV for adaptive image processing across varying lighting and orientations; Streamlit PoC for querying timestamped vehicle entry logs.
+                \item Designed a complementary route mapping system applying SuperGlue keypoint matching with homography computation to generate satellite-aligned top-down visualizations from road-level footage using perspective transforms and road segmentation.
+            \end{highlights}
+        \end{onecolentry}
+
+    % ---------------------------------------------------------------
+    \section{Technical Skills}
+
+    \begin{onecolentry}
+        \textbf{Computer Vision:} multi-view geometry \& reconstruction, monocular depth, equirectangular / panoramic imagery, LiDAR \& dense maps, detection / segmentation / tracking, remote sensing \& geospatial alignment \\
+        \textbf{Deep Learning:} representation learning (CNNs, ViTs, foundation vision models), geometric \& multi-view learning, federated optimization under non-IID data, OOD generalization, knowledge distillation, model compression \\
+        \textbf{Stack:} Python, C++, PyTorch, TensorFlow, CUDA, Docker, Git, Linux
+    \end{onecolentry}
+
+\end{document}
